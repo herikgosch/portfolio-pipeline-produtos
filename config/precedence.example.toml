@@ -1,0 +1,123 @@
+version = "1.0"
+
+[[fields]]
+field = "product_name"
+sources = ["core", "commercial"]
+strategy = "preferred_then_fallback"
+required = true
+empty_policy = "skip"
+allow_latest = false
+conflict_critical = false
+
+[[fields]]
+field = "category"
+sources = ["core", "commercial"]
+strategy = "preferred_then_fallback"
+required = true
+empty_policy = "skip"
+allow_latest = false
+conflict_critical = false
+
+[[fields]]
+field = "brand"
+sources = ["core", "commercial"]
+strategy = "first_non_empty"
+required = false
+empty_policy = "skip"
+allow_latest = false
+conflict_critical = false
+
+[[fields]]
+field = "barcode"
+sources = ["commercial"]
+strategy = "first_non_empty"
+required = false
+empty_policy = "skip"
+allow_latest = false
+conflict_critical = false
+
+[[fields]]
+field = "unit"
+sources = ["core", "commercial", "logistics"]
+strategy = "require_consensus"
+required = true
+empty_policy = "skip"
+allow_latest = false
+conflict_critical = true
+
+[[fields]]
+field = "sales_description"
+sources = ["commercial"]
+strategy = "first_non_empty"
+required = false
+empty_policy = "skip"
+allow_latest = false
+conflict_critical = false
+
+[[fields]]
+field = "sales_enabled"
+sources = ["commercial"]
+strategy = "latest_non_empty"
+required = true
+empty_policy = "skip"
+allow_latest = true
+conflict_critical = true
+
+[[fields]]
+field = "launch_date"
+sources = ["commercial"]
+strategy = "latest_non_empty"
+required = false
+empty_policy = "skip"
+allow_latest = true
+conflict_critical = false
+
+[[fields]]
+field = "weight_kg"
+sources = ["logistics", "core"]
+strategy = "preferred_then_fallback"
+required = false
+empty_policy = "skip"
+allow_latest = false
+conflict_critical = false
+numeric_tolerance = "0.05"
+
+[[fields]]
+field = "width_cm"
+sources = ["logistics"]
+strategy = "first_non_empty"
+required = false
+empty_policy = "skip"
+allow_latest = false
+conflict_critical = false
+numeric_tolerance = "0.10"
+
+[[fields]]
+field = "height_cm"
+sources = ["logistics"]
+strategy = "first_non_empty"
+required = false
+empty_policy = "skip"
+allow_latest = false
+conflict_critical = false
+numeric_tolerance = "0.10"
+
+[[fields]]
+field = "depth_cm"
+sources = ["logistics"]
+strategy = "first_non_empty"
+required = false
+empty_policy = "skip"
+allow_latest = false
+conflict_critical = false
+numeric_tolerance = "0.10"
+
+[[fields]]
+field = "package_unit"
+sources = ["logistics"]
+strategy = "first_non_empty"
+required = false
+empty_policy = "skip"
+allow_latest = false
+conflict_critical = false
+

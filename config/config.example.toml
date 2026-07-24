@@ -1,0 +1,29 @@
+configuration_version = "1.0"
+reference_date = "2026-03-31"
+mappings_file = "config/mappings.example.toml"
+precedence_file = "config/precedence.example.toml"
+aliases_file = "config/aliases.example.toml"
+output_directory = "runtime"
+minimum_global_publication_rate = "0.50"
+overwrite = false
+schema_drift_policy = "warn"
+required_master_fields = ["product_name", "category", "unit", "sales_enabled"]
+
+[sources.core]
+file = "runtime/input/source_a_core.xlsx"
+minimum_acceptance_rate = "0.50"
+
+[sources.commercial]
+file = "runtime/input/source_b_commercial.xlsx"
+minimum_acceptance_rate = "0.50"
+
+[sources.logistics]
+file = "runtime/input/source_c_logistics.xlsx"
+minimum_acceptance_rate = "0.50"
+
+[outputs]
+excel = "master_product_catalog.xlsx"
+catalog_jsonl = "master_product_catalog.jsonl"
+summary_json = "pipeline_summary.json"
+quarantine_jsonl = "quarantine.jsonl"
+

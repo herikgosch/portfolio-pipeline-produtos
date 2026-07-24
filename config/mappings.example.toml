@@ -1,0 +1,218 @@
+version = "1.0"
+
+[[sources]]
+id = "core"
+public_name = "Source A — Core Catalog"
+sheet = "Core Catalog"
+primary_key = "source_product_id"
+extra_columns = "warn"
+allow_single_source = true
+required_headers = ["source_product_id", "product_name", "category", "brand", "unit", "active_flag", "updated_at"]
+optional_headers = ["weight_kg"]
+
+[[sources.columns]]
+source_column = "source_product_id"
+canonical_field = "_source_id"
+data_type = "identifier"
+required = true
+normalizations = ["trim", "uppercase", "allowed_separators"]
+
+[[sources.columns]]
+source_column = "product_name"
+canonical_field = "product_name"
+data_type = "text"
+required = true
+normalizations = ["trim", "collapse_spaces"]
+
+[[sources.columns]]
+source_column = "category"
+canonical_field = "category"
+data_type = "text"
+required = true
+normalizations = ["trim", "collapse_spaces"]
+
+[[sources.columns]]
+source_column = "brand"
+canonical_field = "brand"
+data_type = "text"
+required = false
+normalizations = ["trim", "collapse_spaces"]
+
+[[sources.columns]]
+source_column = "unit"
+canonical_field = "unit"
+data_type = "enum"
+required = true
+normalizations = ["trim", "uppercase"]
+allowed_values = ["UN", "CX", "KIT"]
+
+[[sources.columns]]
+source_column = "active_flag"
+canonical_field = "_active_flag"
+data_type = "boolean"
+required = true
+normalizations = ["explicit_boolean"]
+
+[[sources.columns]]
+source_column = "updated_at"
+canonical_field = "_updated_at"
+data_type = "datetime"
+required = true
+normalizations = ["iso_datetime"]
+
+[[sources.columns]]
+source_column = "weight_kg"
+canonical_field = "weight_kg"
+data_type = "decimal"
+required = false
+normalizations = ["decimal"]
+
+[[sources]]
+id = "commercial"
+public_name = "Source B — Commercial Attributes"
+sheet = "Commercial Attributes"
+primary_key = "external_product_id"
+extra_columns = "warn"
+allow_single_source = true
+required_headers = ["external_product_id", "barcode", "sales_description", "sales_enabled", "launch_date", "updated_at"]
+optional_headers = ["product_name", "category", "brand", "unit"]
+
+[[sources.columns]]
+source_column = "external_product_id"
+canonical_field = "_source_id"
+data_type = "identifier"
+required = true
+normalizations = ["trim", "uppercase", "allowed_separators"]
+
+[[sources.columns]]
+source_column = "barcode"
+canonical_field = "barcode"
+data_type = "identifier"
+required = false
+normalizations = ["trim"]
+
+[[sources.columns]]
+source_column = "sales_description"
+canonical_field = "sales_description"
+data_type = "text"
+required = false
+normalizations = ["trim", "collapse_spaces"]
+
+[[sources.columns]]
+source_column = "sales_enabled"
+canonical_field = "sales_enabled"
+data_type = "boolean"
+required = true
+normalizations = ["explicit_boolean"]
+
+[[sources.columns]]
+source_column = "launch_date"
+canonical_field = "launch_date"
+data_type = "date"
+required = false
+normalizations = ["iso_date"]
+
+[[sources.columns]]
+source_column = "updated_at"
+canonical_field = "_updated_at"
+data_type = "datetime"
+required = true
+normalizations = ["iso_datetime"]
+
+[[sources.columns]]
+source_column = "product_name"
+canonical_field = "product_name"
+data_type = "text"
+required = false
+normalizations = ["trim", "collapse_spaces"]
+
+[[sources.columns]]
+source_column = "category"
+canonical_field = "category"
+data_type = "text"
+required = false
+normalizations = ["trim", "collapse_spaces"]
+
+[[sources.columns]]
+source_column = "brand"
+canonical_field = "brand"
+data_type = "text"
+required = false
+normalizations = ["trim", "collapse_spaces"]
+
+[[sources.columns]]
+source_column = "unit"
+canonical_field = "unit"
+data_type = "enum"
+required = false
+normalizations = ["trim", "uppercase"]
+allowed_values = ["UN", "CX", "KIT"]
+
+[[sources]]
+id = "logistics"
+public_name = "Source C — Logistics Attributes"
+sheet = "Logistics Attributes"
+primary_key = "product_reference"
+extra_columns = "warn"
+allow_single_source = true
+required_headers = ["product_reference", "weight_kg", "width_cm", "height_cm", "depth_cm", "package_unit", "updated_at"]
+optional_headers = ["unit"]
+
+[[sources.columns]]
+source_column = "product_reference"
+canonical_field = "_source_id"
+data_type = "identifier"
+required = true
+normalizations = ["trim", "uppercase", "allowed_separators"]
+
+[[sources.columns]]
+source_column = "weight_kg"
+canonical_field = "weight_kg"
+data_type = "decimal"
+required = true
+normalizations = ["decimal"]
+
+[[sources.columns]]
+source_column = "width_cm"
+canonical_field = "width_cm"
+data_type = "decimal"
+required = true
+normalizations = ["decimal"]
+
+[[sources.columns]]
+source_column = "height_cm"
+canonical_field = "height_cm"
+data_type = "decimal"
+required = true
+normalizations = ["decimal"]
+
+[[sources.columns]]
+source_column = "depth_cm"
+canonical_field = "depth_cm"
+data_type = "decimal"
+required = true
+normalizations = ["decimal"]
+
+[[sources.columns]]
+source_column = "package_unit"
+canonical_field = "package_unit"
+data_type = "enum"
+required = true
+normalizations = ["trim", "uppercase"]
+allowed_values = ["UN", "CX", "KIT"]
+
+[[sources.columns]]
+source_column = "updated_at"
+canonical_field = "_updated_at"
+data_type = "datetime"
+required = true
+normalizations = ["iso_datetime"]
+
+[[sources.columns]]
+source_column = "unit"
+canonical_field = "unit"
+data_type = "enum"
+required = false
+normalizations = ["trim", "uppercase"]
+allowed_values = ["UN", "CX", "KIT"]
+

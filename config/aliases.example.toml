@@ -1,0 +1,22 @@
+version = "1.0"
+
+[[aliases]]
+source = "commercial"
+source_id = "B003"
+canonical_id = "A003"
+
+[[aliases]]
+source = "logistics"
+source_id = "L003"
+canonical_id = "A003"
+
+[[aliases]]
+source = "commercial"
+source_id = "B008"
+canonical_id = "A008"
+
+[[aliases]]
+source = "logistics"
+source_id = "L008"
+canonical_id = "A008"
+
